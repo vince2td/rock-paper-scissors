@@ -1,4 +1,4 @@
-const option = ["Rock", "Paper", "Scissors"];
+const option = ["rock", "paper", "scissors"];
 let humanScore = 0;
 let computerScore = 0;
 
@@ -17,10 +17,36 @@ function getComputerChoice () {
 function getHumanChoice(){
     const choice = prompt("Rock, Paper, Scissors shoot...", "");
 
-    return choice;
+    return choice.toLowerCase();
 }
 
+
+//round logic
+
 function playRound(humanChoice, computerChoice) {
+
+    const roundOutCome = `${humanChoice} ${computerChoice}`;
+
+    switch (roundOutCome) {
+        
+        case "rock scissors": 
+        case "paper rock":
+        case "scissors paper":
+            console.log(`You Won, ${humanChoice} beats ${computerChoice}`);
+            humanScore++;
+            break;
+
+        case "scissors rock": 
+        case "rock paper":
+        case "paper scissors":
+            console.log(`You lost, ${humanChoice} beats ${computerChoice}`);
+            computerScore++;
+            break;
+
+        default :
+            console.log(`A Draw, ${humanChoice} is the same ${computerChoice}`);
+            break
+    }
 
 }
 
