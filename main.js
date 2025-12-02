@@ -39,7 +39,7 @@ function playRound(humanChoice, computerChoice) {
         case "scissors rock": 
         case "rock paper":
         case "paper scissors":
-            console.log(`You lost, ${humanChoice} beats ${computerChoice}`);
+            console.log(`You lost, ${computerChoice} beats ${humanChoice}`);
             computerScore++;
             break;
 
