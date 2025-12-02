@@ -34,6 +34,7 @@ function playRound(humanChoice, computerChoice) {
         case "scissors paper":
             console.log(`You Won, ${humanChoice} beats ${computerChoice}`);
             humanScore++;
+            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break;
 
         case "scissors rock": 
@@ -41,10 +42,12 @@ function playRound(humanChoice, computerChoice) {
         case "paper scissors":
             console.log(`You lost, ${computerChoice} beats ${humanChoice}`);
             computerScore++;
+            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break;
 
         default :
             console.log(`A Draw, ${humanChoice} is the same ${computerChoice}`);
+            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break
     }
 
@@ -52,3 +55,5 @@ function playRound(humanChoice, computerChoice) {
 
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
