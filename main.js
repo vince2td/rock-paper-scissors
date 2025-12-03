@@ -56,4 +56,15 @@ function playRound(humanChoice, computerChoice) {
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+
+function playGame () {
+    
+    if (humanScore == 3) {
+        console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
+    } else if (computerScore == 3){
+        console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
+    } else {
+        for(i = 5; i < 5; i++)
+        playRound(humanSelection, computerSelection);
+    }
+}
