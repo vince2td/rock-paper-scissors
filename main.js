@@ -4,17 +4,17 @@ let computerScore = 0;
 
 // computer logic
 
-function getComputerChoice () {
-    
+function getComputerChoice() {
+
     const computerChoice = Math.floor(Math.random() * 3);
-    
+
     return option[computerChoice];
 
 }
 
 // Human Choice
 
-function getHumanChoice(){
+function getHumanChoice() {
     const choice = prompt("Rock, Paper, Scissors shoot...", "");
 
     return choice.toLowerCase();
@@ -28,8 +28,8 @@ function playRound(humanChoice, computerChoice) {
     const roundOutCome = `${humanChoice} ${computerChoice}`;
 
     switch (roundOutCome) {
-        
-        case "rock scissors": 
+
+        case "rock scissors":
         case "paper rock":
         case "scissors paper":
             console.log(`You Won, ${humanChoice} beats ${computerChoice}`);
@@ -37,7 +37,7 @@ function playRound(humanChoice, computerChoice) {
             console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break;
 
-        case "scissors rock": 
+        case "scissors rock":
         case "rock paper":
         case "paper scissors":
             console.log(`You lost, ${computerChoice} beats ${humanChoice}`);
@@ -45,7 +45,7 @@ function playRound(humanChoice, computerChoice) {
             console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break;
 
-        default :
+        default:
             console.log(`A Draw, ${humanChoice} is the same ${computerChoice}`);
             console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
             break
@@ -56,15 +56,17 @@ function playRound(humanChoice, computerChoice) {
 const humanSelection = getHumanChoice();
 const computerSelection = getComputerChoice();
 
+//Game
 
-function playGame () {
-    
+function playGame() {
+
     if (humanScore == 3) {
         console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
-    } else if (computerScore == 3){
+    } else if (computerScore == 3) {
         console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
     } else {
-        for(i = 5; i < 5; i++)
-        playRound(humanSelection, computerSelection);
+        for (i = 5; i < 5; i++) {
+            playRound(humanSelection, computerSelection);
+        }
     }
 }
