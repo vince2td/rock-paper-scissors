@@ -53,20 +53,28 @@ function playRound(humanChoice, computerChoice) {
 
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
+
 
 //Game
 
 function playGame() {
 
-    if (humanScore == 3) {
-        console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
-    } else if (computerScore == 3) {
-        console.log(`You won Human: ${humanScore} vs Computer ${computerScore}`);
-    } else {
-        for (i = 5; i < 5; i++) {
+    for (i = 0; i < 5; i++) {
+
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice();
+
+        if (humanScore == 3) {
+            console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
+            break;
+        } else if (computerScore == 3) {
+            console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
+            break;
+        } else {
             playRound(humanSelection, computerSelection);
         }
+
     }
 }
+
+playGame();
