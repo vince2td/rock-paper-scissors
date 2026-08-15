@@ -17,6 +17,10 @@ function getComputerChoice() {
 function getHumanChoice() {
     const choice = prompt("Rock, Paper, Scissors shoot...", "");
 
+    if(choice === null) {
+        alert('Okay, maybe next time.');
+    }
+
     return choice.toLowerCase();
 }
 
@@ -58,6 +62,8 @@ function playRound(humanChoice, computerChoice) {
 //Game
 
 function playGame() {
+    
+    //cancel game
 
     for (i = 0; i < 5; i++) {
 
