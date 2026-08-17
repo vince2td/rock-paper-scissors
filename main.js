@@ -15,7 +15,7 @@ function getComputerChoice() {
 // Human Choice
 
 function getHumanChoice() {
-    const choice = prompt("Rock, Paper, Scissors shoot...", "");
+    // const choice = prompt("Rock, Paper, Scissors shoot...", "");
 
     if(choice === null) {
         alert('Okay, maybe next time.');
