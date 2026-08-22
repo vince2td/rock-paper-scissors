@@ -1,6 +1,10 @@
+
+const userOptionsBtn = document.querySelector(".options");
+
 const option = ["rock", "paper", "scissors"];
 let humanScore = 0;
 let computerScore = 0;
+let gamesPlayed = 0;
 
 // computer logic
 
@@ -14,13 +18,35 @@ function getComputerChoice() {
 
 // Human Choice
 
+userOptionsBtn.addEventListener('click', (e) => {
+
+    let choice;
+    gamesPlayed++;
+
+    const target = e.target;
+
+    switch (target.id) {
+        case 'rock':
+            choice = "rock";
+            break;
+        case 'paper':
+            choice = "paper";
+            break;
+        case 'scissors':
+            choice = "scissors";
+            break;
+        
+    }
+    
+});
+
 function getHumanChoice() {
     // const choice = prompt("Rock, Paper, Scissors shoot...", "");
-
-    if(choice === null) {
+    
+    if (choice === null) {
         alert('Okay, maybe next time.');
     }
-
+    
     return choice.toLowerCase();
 }
 
@@ -62,12 +88,12 @@ function playRound(humanChoice, computerChoice) {
 //Game
 
 function playGame() {
-    
+
     //cancel game
 
     for (i = 0; i < 5; i++) {
 
-        const humanSelection = getHumanChoice();
+        const humanSelection = getHumanChoice;
         const computerSelection = getComputerChoice();
 
         if (humanScore == 3) {
@@ -92,4 +118,4 @@ function playGame() {
     }
 }
 
-playGame();
+// playGame();
