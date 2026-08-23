@@ -80,6 +80,19 @@ function resetGame() {
     gamesPlayed = 0;
 }
 
+function declareWinner() {
+    
+    if (humanScore === 3 || humanScore > computerScore) {
+        console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
+    
+    } else if (computerScore === 3 || computerScore > humanScore) {
+        console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
+    
+    } else {
+        console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`)
+    }
+}
+
 //Game
 
 function playGame(humanSelection) {
@@ -95,18 +108,5 @@ function playGame(humanSelection) {
         }
     }
 
-    //declare winner
-    if (humanScore === 3 || humanScore > computerScore) {
-        console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
-
-    } else if (computerScore === 3 || computerScore > humanScore) {
-        console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
-
-    } else {
-        console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`)
-    }
-
     resetGame()
 }
-
-// playGame();
