@@ -21,6 +21,7 @@ function getComputerChoice() {
 userOptionsBtn.addEventListener('click', (e) => {
 
     let choice;
+    gamesPlayed++;
 
     const target = e.target;
 
@@ -81,13 +82,13 @@ function resetGame() {
 }
 
 function declareWinner() {
-    
+
     if (humanScore === 3 || humanScore > computerScore) {
         console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
-    
+
     } else if (computerScore === 3 || computerScore > humanScore) {
         console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
-    
+
     } else {
         console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`)
     }
@@ -97,16 +98,30 @@ function declareWinner() {
 
 function playGame(humanSelection) {
 
-    for (gamesPlayed; gamesPlayed < 5; gamesPlayed++) {
+    const computerSelection = getComputerChoice();
 
-        const computerSelection = getComputerChoice();
+    switch (true) {
 
-        if (humanScore == 3 || computerScore == 3) {
+        case (gamesPlayed >= 3):
+
+            if (humanScore == 3 || computerScore == 3) {
+                declareWinner();
+                resetGame();
+                console.log(gamesPlayed);
+            } else {
+                playRound(humanSelection, computerSelection);
+            }
             break;
-        } else {
+
+        case (gamesPlayed == 5):
+            declareWinner();
+            resetGame();
+            console.log(gamesPlayed);
+            break;
+
+        default:
             playRound(humanSelection, computerSelection);
-        }
+            console.log(gamesPlayed);
     }
 
-    resetGame()
 }
