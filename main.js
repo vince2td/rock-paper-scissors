@@ -21,7 +21,6 @@ function getComputerChoice() {
 userOptionsBtn.addEventListener('click', (e) => {
 
     let choice;
-    gamesPlayed++;
 
     const target = e.target;
 
@@ -35,20 +34,11 @@ userOptionsBtn.addEventListener('click', (e) => {
         case 'scissors':
             choice = "scissors";
             break;
-        
     }
-    
-});
 
-function getHumanChoice() {
-    // const choice = prompt("Rock, Paper, Scissors shoot...", "");
-    
-    if (choice === null) {
-        alert('Okay, maybe next time.');
-    }
-    
-    return choice.toLowerCase();
-}
+    playGame(choice);
+
+});
 
 
 //round logic
@@ -83,27 +73,26 @@ function playRound(humanChoice, computerChoice) {
 
 }
 
-
+//reset game
+function resetGame() {
+    humanScore = 0;
+    computerScore = 0;
+    gamesPlayed = 0;
+}
 
 //Game
 
-function playGame() {
+function playGame(humanSelection) {
 
-    //cancel game
+    for (gamesPlayed; gamesPlayed < 5; gamesPlayed++) {
 
-    for (i = 0; i < 5; i++) {
-
-        const humanSelection = getHumanChoice;
         const computerSelection = getComputerChoice();
 
-        if (humanScore == 3) {
-            break;
-        } else if (computerScore == 3) {
+        if (humanScore == 3 || computerScore == 3) {
             break;
         } else {
             playRound(humanSelection, computerSelection);
         }
-
     }
 
     //declare winner
@@ -116,6 +105,8 @@ function playGame() {
     } else {
         console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`)
     }
+
+    resetGame()
 }
 
 // playGame();
