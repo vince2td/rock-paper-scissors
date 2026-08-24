@@ -72,6 +72,8 @@ function playRound(humanChoice, computerChoice) {
             break
     }
 
+    declareWinner();
+
 }
 
 //reset game
@@ -83,14 +85,22 @@ function resetGame() {
 
 function declareWinner() {
 
-    if (humanScore === 3 || humanScore > computerScore) {
-        console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
+    switch (true) {
 
-    } else if (computerScore === 3 || computerScore > humanScore) {
-        console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
-
-    } else {
-        console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`)
+        case (humanScore === 3 || (humanScore > computerScore && gamesPlayed == 5)) :
+            console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
+            resetGame();
+            break;
+        
+        case (computerScore === 3 || (computerScore > humanScore && gamesPlayed == 5)):
+            console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
+            resetGame();
+            break;
+        
+        case (gamesPlayed == 5) :
+            console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`);
+            resetGame();
+            break;
     }
 }
 
@@ -99,29 +109,29 @@ function declareWinner() {
 function playGame(humanSelection) {
 
     const computerSelection = getComputerChoice();
+    
+    console.log(gamesPlayed);
+    playRound(humanSelection, computerSelection);
 
-    switch (true) {
 
-        case (gamesPlayed >= 3):
+    // switch (true) {
 
-            if (humanScore == 3 || computerScore == 3) {
-                declareWinner();
-                resetGame();
-                console.log(gamesPlayed);
-            } else {
-                playRound(humanSelection, computerSelection);
-            }
-            break;
+    //     case (humanScore == 3 || computerScore == 3):
 
-        case (gamesPlayed == 5):
-            declareWinner();
-            resetGame();
-            console.log(gamesPlayed);
-            break;
+    //         declareWinner();
+    //         resetGame();
+    //         console.log(gamesPlayed);
 
-        default:
-            playRound(humanSelection, computerSelection);
-            console.log(gamesPlayed);
-    }
+    //         break;
+
+    //     case (gamesPlayed == 5):
+
+    //         declareWinner();
+    //         resetGame();
+    //         console.log(gamesPlayed);
+    //         break;
+
+    //     default:
+    // }
 
 }
