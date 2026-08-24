@@ -113,25 +113,4 @@ function playGame(humanSelection) {
     console.log(gamesPlayed);
     playRound(humanSelection, computerSelection);
 
-
-    // switch (true) {
-
-    //     case (humanScore == 3 || computerScore == 3):
-
-    //         declareWinner();
-    //         resetGame();
-    //         console.log(gamesPlayed);
-
-    //         break;
-
-    //     case (gamesPlayed == 5):
-
-    //         declareWinner();
-    //         resetGame();
-    //         console.log(gamesPlayed);
-    //         break;
-
-    //     default:
-    // }
-
 }
