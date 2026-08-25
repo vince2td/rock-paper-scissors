@@ -63,22 +63,22 @@ function playRound(humanChoice, computerChoice) {
         case "rock scissors":
         case "paper rock":
         case "scissors paper":
-            console.log(`You Won, ${humanChoice} beats ${computerChoice}`);
+            roundUpdate.textContent = `You Won, ${humanChoice} beats ${computerChoice}`;
             humanScore++;
-            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
+            scoreBoard.textContent = `Human: ${humanScore} vs Computer: ${computerScore}`;
             break;
 
         case "scissors rock":
         case "rock paper":
         case "paper scissors":
-            console.log(`You lost, ${computerChoice} beats ${humanChoice}`);
+            roundUpdate.textContent = `You lost, ${computerChoice} beats ${humanChoice}`;
             computerScore++;
-            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
+            scoreBoard.textContent = `Human: ${humanScore} vs Computer: ${computerScore}`;
             break;
 
         default:
-            console.log(`A Draw, ${humanChoice} is the same ${computerChoice}`);
-            console.log(`Human: ${humanScore} vs Computer: ${computerScore}`);
+            roundUpdate.textContent = `A Draw, ${humanChoice} is the same ${computerChoice}`;
+            scoreBoard.textContent = `Human: ${humanScore} vs Computer: ${computerScore}`;
             break
     }
 
@@ -98,17 +98,17 @@ function declareWinner() {
     switch (true) {
 
         case (humanScore === 3 || (humanScore > computerScore && gamesPlayed == 5)) :
-            console.log(`Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`);
+            gameUpdate.textContent = `Congrats, You won; Human: ${humanScore} vs Computer ${computerScore}`;
             resetGame();
             break;
         
         case (computerScore === 3 || (computerScore > humanScore && gamesPlayed == 5)):
-            console.log(`Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`);
+            gameUpdate.textContent = `Sorry, You lost; Human: ${humanScore} vs Computer ${computerScore}`;
             resetGame();
             break;
         
         case (gamesPlayed == 5) :
-            console.log(`It's a tie; Human: ${humanScore} vs Computer ${computerScore}`);
+            gameUpdate.textContent = `It's a tie; Human: ${humanScore} vs Computer ${computerScore}`;
             resetGame();
             break;
     }
