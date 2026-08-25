@@ -1,5 +1,15 @@
 
 const userOptionsBtn = document.querySelector(".options");
+const score = document.querySelector(".score");
+
+const scoreBoard = document.createElement("h3");
+const roundUpdate = document.createElement('p');
+const gameUpdate = document.createElement('p');
+
+score.appendChild(scoreBoard);
+score.appendChild(roundUpdate);
+score.appendChild(gameUpdate);
+
 
 const option = ["rock", "paper", "scissors"];
 let humanScore = 0;
