@@ -58,6 +58,8 @@ function playRound(humanChoice, computerChoice) {
 
     const roundOutCome = `${humanChoice} ${computerChoice}`;
 
+    gameUpdate.textContent = "";
+
     switch (roundOutCome) {
 
         case "rock scissors":
